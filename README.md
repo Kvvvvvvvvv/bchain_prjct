@@ -1,94 +1,60 @@
+# ChainMed - Blockchain-Based Medical Platform
 
-<a name="readme-top"></a>
+This is a decentralized medical platform built on Ethereum blockchain technology.
 
-[![Contributors][contributors-shield]][contributors-url]
-[![Forks][forks-shield]][forks-url]
-[![Stargazers][stars-shield]][stars-url]
-[![Issues][issues-shield]][issues-url]
-<!-- [![MIT License][license-shield]][license-url] -->
+## Features
 
-<!-- PROJECT LOGO -->
-<br />
-<div align="center">
-  <a href="https://github.com/rahulsabinkar/organ-donation-platform">
-    <img src="app/images/../src/images/organ-donation-logo.svg" alt="Logo" width="80" height="80">
-  </a>
+- Secure patient data management
+- Decentralized donor-recipient matching system
+- Transparent and tamper-proof medical records
+- Smart contract-based verification system
 
-<h3 align="center">Organ Donation Platform</h3>
+## Technologies Used
 
-  <p align="center">
-    A dApp platform connecting organ donor and acceptor via ethereum blockchain.
-    <br />
-    <!-- <a href="https://github.com/rahulsabinkar/organ-donation-platform"><strong>Explore the docs »</strong></a>
-    <br />
-    <br /> -->
-    <!-- <a href="https://github.com/rahulsabinkar/organ-donation-platform">View Demo</a> -->
-  </p>
-</div>
-
-## Screenshots
-
-### Landing Page
-
-![Landing Page](app/src/screenshots/landing-page.png)
-
-### Dashboard
-
-![Dashboard Page](app/src/screenshots/dashboard.png)
-
-### Viewing Database
-
-![Database Viewing Page](app/src/screenshots/viewing-patients.png)
-
-### Transplant Matching
-
-![Transplant Matching Page](app/src/screenshots/transplant-matching.png)
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-## Built With
-
-* [![Solidity][solidity-shield-url]][solidity-url]
-* [![Node][node-shield-url]][node-url]
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+- Solidity (Smart Contracts)
+- JavaScript (Frontend)
+- Web3.js (Blockchain Integration)
+- Truffle (Development Framework)
+- Ganache (Local Blockchain)
 
 ## Prerequisites
 
-You would need these software installed on your machine to run the project.
-### node.js
+You need to have these software installed on your machine to run the project:
 
-  #### Windows:
-  1. Visit the NodeJS web page at https://nodejs.org/en/
-  2. Download and install the LTS version.
-  3. Download the installer and run it. This will install both NodeJS and NPM (Node
-  Package Manager).
-  
-  Note: If you're on Windows 11, make sure to have latest LTS version of nodejs installed, or else you'll probably run into some issues.
+### Node.js
 
-  #### Arch Linux:
-  Open a terminal and type the following command.
-  ```sh
-  sudo pacman -S nodejs npm
-  ```
+#### Windows:
+1. Visit the NodeJS web page at https://nodejs.org/en/
+2. Download and install the LTS version.
+3. Download the installer and run it. This will install both NodeJS and NPM (Node Package Manager).
 
-  #### Ubuntu:
-  Open a terminal and type these commands in order.
-  ```sh
-    sudo apt update
-    sudo apt install nodejs
-    sudo apt install npm
-  ```
-  #### RedHat, Fedora, CentOS:
-  ```sh
-  sudo yum update
-  curl -sL https://rpm.nodesource.com/setup_14.x | sudo bash -
-  ```
-  #### MacOS:
-  1. Download the LTS application binary for MacOS.
-  2. When the file finishes downloading, locate it in Finder and double-click on it.
-  3. Go through the entire installation process.
-   
+Note: If you're on Windows 11, make sure to have latest LTS version of nodejs installed, or else you'll probably run into some issues.
+
+#### Arch Linux:
+Open a terminal and type the following command.
+```sh
+sudo pacman -S nodejs npm
+```
+
+#### Ubuntu:
+Open a terminal and type these commands in order.
+```sh
+sudo apt update
+sudo apt install nodejs
+sudo apt install npm
+```
+
+#### RedHat, Fedora, CentOS:
+```sh
+sudo yum update
+curl -sL https://rpm.nodesource.com/setup_14.x | sudo bash -
+```
+
+#### MacOS:
+1. Download the LTS application binary for MacOS.
+2. When the file finishes downloading, locate it in Finder and double-click on it.
+3. Go through the entire installation process.
+
 ### Truffle
 Open the command prompt or terminal and execute the following command.
 ```sh
@@ -120,12 +86,9 @@ Install gitbash from https://gitforwindows.org/
 ### Download
 1. Open gitbash or terminal.
 2. Clone the repo.
-   ```sh
-   git clone https://github.com/rahulsabinkar/organ-donation-platform.git
-   ```
 3. Traverse into the app folder.
    ```sh
-   cd organ-donation-platform/app
+   cd ChainMed/app
    ```
 4. Install npm dependencies.
    ```sh
@@ -136,7 +99,7 @@ Install gitbash from https://gitforwindows.org/
 While the npm dependencies are being installed, follow these instructions.
 1. Open ganache.
 2. Click on "New Workspace".
-3. Select "Add Project" and add the truffle-config.js file located in the folder "organ-donation-platform" you just downloaded.
+3. Select "Add Project" and add the truffle-config.js file located in the ChainMed folder.
 4. Confirm by pressing "Save Workspace" on the top-right corner.
 5. Navigate to the "Contracts" tab and you should notice DonorContract is not deployed.
 
@@ -154,27 +117,17 @@ Now that everything is set-up, you can run the server.
    ```
 2. Open a browser and go to http://localhost:8080/
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+## Project Structure
 
-## Team Members
+- `contracts/` - Solidity smart contracts
+- `migrations/` - Deployment scripts
+- `test/` - Test files
+- `app/` - Frontend application
+  - `src/` - Source files
+  - `src/html/` - HTML pages
+  - `src/css/` - Stylesheets
+  - `src/images/` - Images
 
-* [Rahul Sabinkar](https://github.com/RahulSabinkar)
-* [Sai Manikanta Teja](https://github.com/SaiManikantaTeja)
+## License
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-<!-- MARKDOWN LINKS & IMAGES -->
-<!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
-[contributors-shield]: https://img.shields.io/github/contributors/rahulsabinkar/organ-donation-platform.svg?style=for-the-badge
-[contributors-url]: https://github.com/rahulsabinkar/organ-donation-platform/graphs/contributors
-[forks-shield]: https://img.shields.io/github/forks/rahulsabinkar/organ-donation-platform.svg?style=for-the-badge
-[forks-url]: https://github.com/rahulsabinkar/organ-donation-platform/network/members
-[stars-shield]: https://img.shields.io/github/stars/rahulsabinkar/organ-donation-platform.svg?style=for-the-badge
-[stars-url]: https://github.com/rahulsabinkar/organ-donation-platform/stargazers
-[issues-shield]: https://img.shields.io/github/issues/rahulsabinkar/organ-donation-platform.svg?style=for-the-badge
-[issues-url]: https://github.com/rahulsabinkar/organ-donation-platform/issues
-[node-shield-url]: https://img.shields.io/badge/node.js-brightgreen?style=for-the-badge&logo=nextdotjs&logoColor=white
-[node-url]: https://nodejs.org/
-[solidity-shield-url]: https://img.shields.io/badge/solidity-blue?style=for-the-badge&logo=solidity&logoColor=white
-[solidity-url]: https://soliditylang.org/
+This project is licensed under the MIT License.

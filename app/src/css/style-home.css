@@ -186,6 +186,7 @@ a.hover:hover{
     background-color: #fff;
     border-radius: 8px;
     margin: 10px;
+    padding: 20px;
 }
 
 .content-box h3{
@@ -206,11 +207,50 @@ a.hover:hover{
 }
 
 .content-box.profile{
-    height: 450px;
+    height: auto;
+    padding: 30px;
 }
 
-.content-box.profile img{
-    width: 60%;
+.content-box.profile h2{
+    color: #005f82;
+    font-size: 2rem;
+    margin: 15px 0;
+}
+
+.content-box.profile p{
+    color: #0079a8;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.developer-info h3{
+    color: #005f82;
+    font-size: 1.5rem;
+    margin: 20px 0 10px 0;
+    text-align: left;
+    width: 100%;
+}
+
+.developer-info p{
+    text-align: left;
+    width: 100%;
+    margin: 10px 0;
+    color: #4a4a4a;
+    font-weight: 500;
+}
+
+.developer-info ul{
+    text-align: left;
+    width: 100%;
+    padding-left: 20px;
+}
+
+.developer-info li{
+    margin: 10px 0;
+    color: #4a4a4a;
+    font-weight: 500;
 }
 
 /* Awareness content */

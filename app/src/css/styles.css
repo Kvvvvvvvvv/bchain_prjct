@@ -1,5 +1,5 @@
-/* Template: Organ Donation Prototype
-   Created: January 2022
+/* Template: ChainMed Platform
+   Created: 2025
    Description: Master CSS file
 */
 
@@ -39,7 +39,7 @@ html{
 
 body{
   background: #94e1ff !important;
-  font-family: "Montserrat", sans-serif !important;
+  font-family: "Montserrat", sans-serif;
 }
 
 main{
@@ -397,11 +397,8 @@ input[type="submit"]:hover {
 .btn:hover {
   color: #212529;
   text-decoration: none;
-}
- */
-/* .custom-control-input:disabled ~ .custom-control-label {
-  color: #ffffff;
 } */
+
 
 /*********************/
 /*  05. Table view   */

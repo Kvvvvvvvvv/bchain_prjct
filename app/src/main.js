@@ -1,6 +1,5 @@
 // Import Web3 JS library
 const Web3 = require('web3');
-const web3 = new Web3("HTTP://127.0.0.1:7545");
 
 // Import the ABI definition of the DemoContract
 const artifact = require('../../build/contracts/DonorContract.json');
@@ -21,6 +20,7 @@ function generateTableHead(table, data) {
         row.appendChild(th);
     }
 }
+
 function generateTable(table, data) {
     for (let element of data) {
         let row = table.insertRow();
@@ -141,16 +141,21 @@ const App = {
     accounts: null,
 
     start: async function() {
-        const { web3 } = this;
-        // Get the accounts
-        this.accounts = await web3.eth.getAccounts();
+        try {
+            // Get the accounts using the web3 instance that was set in the event listener
+            this.accounts = await this.web3.eth.getAccounts();
+            console.log("Accounts:", this.accounts);
 
-        console.log(this.accounts);
-
-        this.contractInstance = new web3.eth.Contract(
-            artifact.abi,
-            contractAddress
-        );
+            // Initialize the contract instance
+            this.contractInstance = new this.web3.eth.Contract(
+                artifact.abi,
+                contractAddress
+            );
+            
+            console.log("Contract initialized successfully");
+        } catch (error) {
+            console.error("Error initializing web3 or contract:", error);
+        }
     },
 
     closeAlert: async function (){
@@ -180,36 +185,41 @@ const App = {
         console.log("Values Checked");
         var warning = document.querySelector(".alert.warning");
         if (checkedValues) {
-            let validate;
-            if (user=="Pledge") {
-                validate = await this.contractInstance.methods.validatePledge(medical_id).call();
-                console.log(validate);
-            }
-            else if (user=="Donor") {
-                validate = await this.contractInstance.methods.validateDonor(medical_id).call();
-                console.log(validate);
-            }
-            else if (user=="Patient") {
-                validate = await this.contractInstance.methods.validatePatient(medical_id).call();
-                console.log(validate);
-            }
+            try {
+                let validate;
+                if (user=="Pledge") {
+                    validate = await this.contractInstance.methods.validatePledge(medical_id).call();
+                    console.log(validate);
+                }
+                else if (user=="Donor") {
+                    validate = await this.contractInstance.methods.validateDonor(medical_id).call();
+                    console.log(validate);
+                }
+                else if (user=="Patient") {
+                    validate = await this.contractInstance.methods.validatePatient(medical_id).call();
+                    console.log(validate);
+                }
 
-            if (!validate) {        
-                console.log(fullname, age, gender, medical_id, blood_type, organ, weight, height);
-                if (user=="Pledge")
-                    this.setPledge(fullname, age, gender, medical_id, blood_type, organ, weight, height);
-                else if (user=="Donor")
-                    this.setDonor(fullname, age, gender, medical_id, blood_type, organ, weight, height);
-                else if (user=="Patient") 
-                    this.setPatient(fullname, age, gender, medical_id, blood_type, organ, weight, height);
-                showWarning(user, "Registration Successful!", "#04AA6D");
-                setTimeout(function(){
-                    warning.style.opacity = "0";
-                    setTimeout(function(){ warning.style.display = "none"; }, 1200);
-                }, 5000);
-            }
-            else {
-                showWarning(user, "Medical ID already exists!", "#f44336");
+                if (!validate) {        
+                    console.log(fullname, age, gender, medical_id, blood_type, organ, weight, height);
+                    if (user=="Pledge")
+                        await this.setPledge(fullname, age, gender, medical_id, blood_type, organ, weight, height);
+                    else if (user=="Donor")
+                        await this.setDonor(fullname, age, gender, medical_id, blood_type, organ, weight, height);
+                    else if (user=="Patient") 
+                        await this.setPatient(fullname, age, gender, medical_id, blood_type, organ, weight, height);
+                    showWarning(user, "Registration Successful!", "#04AA6D");
+                    setTimeout(function(){
+                        warning.style.opacity = "0";
+                        setTimeout(function(){ warning.style.display = "none"; }, 1200);
+                    }, 5000);
+                }
+                else {
+                    showWarning(user, "Medical ID already exists!", "#f44336");
+                }
+            } catch (error) {
+                console.error("Registration error:", error);
+                showWarning(user, "Registration failed! Check console for details.", "#f44336");
             }
         }
     },
@@ -295,8 +305,8 @@ const App = {
     },
 
     verifyPledges: async function() {
-        this.accounts = await web3.eth.getAccounts();
-        this.contractInstance = new web3.eth.Contract(
+        this.accounts = await this.web3.eth.getAccounts();
+        this.contractInstance = new this.web3.eth.Contract(
             artifact.abi,
             contractAddress
         );
@@ -336,8 +346,8 @@ const App = {
     },
 
     viewPledges: async function() {
-        this.accounts = await web3.eth.getAccounts();
-        this.contractInstance = new web3.eth.Contract(
+        this.accounts = await this.web3.eth.getAccounts();
+        this.contractInstance = new this.web3.eth.Contract(
             artifact.abi,
             contractAddress
         );
@@ -363,8 +373,8 @@ const App = {
     },
 
     viewDonors: async function() {
-        this.accounts = await web3.eth.getAccounts();
-        this.contractInstance = new web3.eth.Contract(
+        this.accounts = await this.web3.eth.getAccounts();
+        this.contractInstance = new this.web3.eth.Contract(
             artifact.abi,
             contractAddress
         );
@@ -376,7 +386,7 @@ const App = {
             await this.contractInstance.methods.getDonor(DonorIDs[i]).call().then(function(result) {
                 console.log(result);
                 Donor = [
-                    { Index: i+1, "Full Name": result[0], Age: result[1], Gender: result[2], "Medical ID": DonorIDs[i], "Blood Type": result[3], "Organ(s)": result[4], "Weight(kg)": result[5], "Height(cm)": result[6]},
+                    { Index: i+1, "Full Name": result[0], Age: result[1], Gender: result[2], "Medical ID": DonorIDs[i], "Blood-Type": result[3], Organ: result[4], Weight: result[5], Height: result[6]},
                 ];
 
                 let data = Object.keys(Donor[0]);
@@ -390,111 +400,69 @@ const App = {
     },
 
     viewPatients: async function() {
-        this.accounts = await web3.eth.getAccounts();
-        this.contractInstance = new web3.eth.Contract(
+        this.accounts = await this.web3.eth.getAccounts();
+        this.contractInstance = new this.web3.eth.Contract(
             artifact.abi,
             contractAddress
         );
-        const patientCount = await this.contractInstance.methods.getCountOfPatients().call();
-        const patientIDs = await this.contractInstance.methods.getAllPatientIDs().call();
-        let patient;
+        const PatientCount = await this.contractInstance.methods.getCountOfPatients().call();
+        const PatientIDs = await this.contractInstance.methods.getAllPatientIDs().call();
+        let Patient;
 
-        for (let i=0; i<patientCount; i++) {
-            await this.contractInstance.methods.getPatient(patientIDs[i]).call().then(function(result) {
+        for (let i=0; i<PatientCount; i++) {
+            await this.contractInstance.methods.getPatient(PatientIDs[i]).call().then(function(result) {
                 console.log(result);
-                patient = [
-                    { Index: i+1, "Full Name": result[0], Age: result[1], Gender: result[2], "Medical ID": patientIDs[i], "Blood Type": result[3], "Organ(s)": result[4], "Weight(kg)": result[5], "Height(cm)": result[6]},
+                Patient = [
+                    { Index: i+1, "Full Name": result[0], Age: result[1], Gender: result[2], "Medical ID": PatientIDs[i], "Blood-Type": result[3], Organ: result[4], Weight: result[5], Height: result[6]},
                 ];
 
-                let data = Object.keys(patient[0]);
+                let data = Object.keys(Patient[0]);
                 if (i==0)
                     generateTableHead(table, data);
-                generateTable(table, patient);
+                generateTable(table, Patient);
             });
         }
         const spinner = document.querySelector(".spinner");
         spinner.style.display = "none";
     },
 
-    transplantMatch: async function() {
-        this.accounts = await web3.eth.getAccounts();
-        this.contractInstance = new web3.eth.Contract(
+    match: async function() {
+        const matchSpinner = document.querySelector(".spinner");
+        matchSpinner.style.display = "flex";
+        this.accounts = await this.web3.eth.getAccounts();
+        this.contractInstance = new this.web3.eth.Contract(
             artifact.abi,
             contractAddress
         );
-        document.getElementById("transplantTable").innerHTML = null;
-        var patientCount = await this.contractInstance.methods.getCountOfPatients().call();
-        var donorCount = await this.contractInstance.methods.getCountOfDonors().call();
-        var patientIDs = await this.contractInstance.methods.getAllPatientIDs().call();
-        var donorIDs = [''];
-        await this.contractInstance.methods.getAllDonorIDs().call().then(function(result){
-            for (let i=0; i<donorCount; i++) {
-                donorIDs[i] = result[i];
-            }
-        });
+        const DonorCount = await this.contractInstance.methods.getCountOfDonors().call();
+        const DonorIDs = await this.contractInstance.methods.getAllDonorIDs().call();
+        const PatientCount = await this.contractInstance.methods.getCountOfPatients().call();
+        const PatientIDs = await this.contractInstance.methods.getAllPatientIDs().call();
+        let Donor, Patient;
+        let matchedOrgan = false;
 
-        let donor = [];
-        for (let i=0; i<donorCount; i++) {
-            await this.contractInstance.methods.getDonor(donorIDs[i]).call().then(function(result){
-                let organsArr = [];
-                let temp = result[4];
-                for (let o=0; o<temp.length; o++) {
-                    organsArr[o] = temp[o];
-                }
-                donorObj = { ID: donorIDs[i], name: result[0], bloodtype: result[3], organs: organsArr, organcount: organsArr.length };
-                donor[i] = donorObj;
+        for (let i=0; i<DonorCount; i++) {
+            await this.contractInstance.methods.getDonor(DonorIDs[i]).call().then(function(result) {
+                console.log(result);
+                Donor = result;
             });
-        }
-        console.log(donor);
-
-        let match;
-        console.log("Patient Count: " + patientCount);
-        console.log("Donor Count: " + donorCount);
-
-        let initialTableGeneration = true;
-
-        for (var i=0; i<patientCount; i++) {
-            var patientname;
-            var patientbloodtype;            
-            var patientorgans;
-            await this.contractInstance.methods.getPatient(patientIDs[i]).call().then(function(result){
-                patientname = result[0];
-                patientbloodtype=result[3];
-                patientorgans=result[4];
-            });
-            console.log("Checking patient: "+patientname);
-            for (var poi=0; poi < patientorgans.length; poi++) {
-                console.log("Checking patient organ: "+patientorgans[poi]);
-                for (var j=0; j<donorCount; j++) {
-                    let matchedOrgan = false;
-                    console.log("Checking donor: "+donor[j].name);
-                    console.log("Organ count: "+donor[j].organcount);
-                    for (let doi=0; doi < donor[j].organcount; doi++) {
-                        console.log("Checking donor organ: "+donor[j].organs[doi])
-                        if (patientbloodtype==donor[j].bloodtype && patientorgans[poi]==donor[j].organs[doi]) {
+            for (let j=0; j<PatientCount; j++) {
+                await this.contractInstance.methods.getPatient(PatientIDs[j]).call().then(function(result) {
+                    console.log(result);
+                    Patient = result;
+                });
+                for (let k=0; k<Donor[4].length; k++) {
+                    for (let l=0; l<Patient[4].length; l++) {
+                        if (Donor[4][k] == Patient[4][l] && Donor[3] == Patient[3]) {
                             matchedOrgan = true;
-                            console.log("Matched: "+patientname+" "+patientorgans[poi]+"<->"+donor[j].name+" "+donor[j].organs[doi]);
-                            match = [
-                                { "Patient Name": patientname, "Patient Organ": patientorgans[poi], "Patient Medical ID": patientIDs[i],"": "↔️", "Donor Medical ID": donorIDs[j], "Donor Organ": donor[j].organs[doi], "Donor Name": donor[j].name},
+                            let data = ["Donor Name", "Donor Medical ID", "Patient Name", "Patient Medical ID", "Organ", "Blood Type"];
+                            generateTableHead(table, data);
+                            let match = [
+                                { "Donor Name": Donor[0], "Donor Medical ID": DonorIDs[i], "Patient Name": Patient[0], "Patient Medical ID": PatientIDs[j], "Organ": Donor[4][k], "Blood Type": Donor[3]},
                             ];
-        
-                            let data = Object.keys(match[0]);
-                            if (initialTableGeneration){
-                                generateTableHead(table, data);
-                                initialTableGeneration = false;
-                            }
                             generateTable(table, match);
-                            
-                            // Removing marked donor organ
-                            donor[j].organs[doi] = donor[j].organs[donor[j].organcount-1];
-                            donor[j].organs.pop();
-                            donor[j].organcount--;
                             break;
                         }
-                    }
-                    if (donor[j].organcount == 0) {
-                        donor[j] = donor[donorCount-1];
-                        donorCount--;
                     }
                     if (matchedOrgan) {
                         break;
@@ -502,8 +470,7 @@ const App = {
                 }
             }
         }
-        const spinner = document.querySelector(".spinner");
-        spinner.style.display = "none";
+        matchSpinner.style.display = "none";
     }
 
 }
@@ -511,9 +478,8 @@ const App = {
 window.App = App;
 
 window.addEventListener("load", function() {
-    App.web3 = new Web3(
-      new Web3.providers.HttpProvider("http://127.0.0.1:7545"),
-    );
-
-  App.start();
+    // Initialize web3 only once in the event listener
+    App.web3 = new Web3(new Web3.providers.HttpProvider("http://127.0.0.1:7545"));
+    
+    App.start();
 });
